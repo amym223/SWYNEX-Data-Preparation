@@ -6,7 +6,7 @@ This repository contains the data cleaning for 1 000rows and 16 columns of logis
 The goal is to validate the the data quality and check for duplicates and standardize the data types and document the key data assumptions prior to Exploratory Data analysis (EDA).
 
 ## Repository Structure
-'data-preparation.ipynb' containing data inspection, type conversions and validation checks.
+'data_preparation.ipynb' containing data inspection, type conversions and validation checks.
 
 ## Data preparation steps
 1. **Completeness  & Range Validation:** Verified that all 16 columns contained 1 000 non-null records.
