@@ -2,7 +2,7 @@
 #Task 1: Supply chain & logistics Data Preparation
 
 ## Overview
-This repository contains the data cleaning for 1 000rows and 16 columns of logistics and asset tracking dataset spanning calender year 2024-01-01 to 2024-12-30.
+This repository contains the data cleaning for 1 000 rows and 16 columns of logistics and asset tracking dataset spanning calendar year '2024-01-01' to '2024-12-30'.
 The goal is to validate the the data quality and check for duplicates and standardize the data types and document the key data assumptions prior to Exploratory Data analysis (EDA).
 
 ## Repository Structure
