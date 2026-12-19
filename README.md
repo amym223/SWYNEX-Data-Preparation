@@ -1,25 +1,47 @@
 # SWYNEX-Data-Preparation
 #Task 1: Supply chain & logistics Data Preparation
 
-## Overview
-This repository contains the data cleaning for 1 000 rows and 16 columns of logistics and asset tracking dataset spanning calendar year '2024-01-01' to '2024-12-30'.
-The goal is to validate the the data quality and check for duplicates and standardize the data types and document the key data assumptions prior to Exploratory Data analysis (EDA).
+## Dataset Overview
+- ​File: smart_logistics_dataset.csv
+- ​Shape: 1,000 rows × 16 columns
+- ​Date Range (Timestamp): 2024-01-01 to 2024-12-30
+​- Memory Footprint: Reduced from 125.1+ KB to 105.1+ KB after type optimization.
 
 ## Repository Structure
 'data_preparation.ipynb' containing data inspection, type conversions and validation checks.
 
-## Data preparation steps
-1. **Completeness  & Range Validation:** Verified that all 16 columns contained 1 000 non-null records.
-3. **Datetime Parsing:** Converted 'Timestamp" from string ('object') to 'datetime64[ns]' for chronological ordering and time-based feature extraction.
-4. **Categorical Standardization:** Audited unique values and converted low-cardinality text columns ('Shipment_Status', 'Traffic_Status', and 'Logistics_Delay_Reason') to 'category' dtype.
-5. **Identifier & Numeric Verification:** Retained 'Asset_ID' as a text identifier and confirmed numeric types ('int64'/'float64') across operational, environmental, and user metrics.
+## Data preparation & Cleaning Steps
+- ​Data Import & Initial Audit
+​Loaded smart_logistics_dataset.csv with pandas and inspected shape, column names, df.info(), and df.isnull().sum().
 
-## Document Assumptions
-- *Temporal scope:* All tmestamps fall within 2024 ('2024-01-01 to '2024-12-30') and are recordede in the same timezone
-- *Binary logistics_Delay indicator* 'Logistics_Delay' contains only '0' and '1' (mean '0.566') and contains only ')' and '1' ('0' = No Delay, '1' = Delayed)
-- *Nan Delay Reasons:* The 236 NaN 'Logistics_Delay_Reason' were replaced with "Not Recorded' as the delay reason might not have been one of the 3 valid categories for selection when reporting
+​Confirmed 15 of 16 columns had zero missing values; Logistics_Delay_Reason had 263 missing values (737 non-null).
+
+- ​Missing Value Handling
+​Inspected unique values in Logistics_Delay_Reason (nan, 'Weather', 'Traffic', 'Mechanical Failure').
+
+​Replaced missing values with 'Not Recorded' using .fillna('Not Recorded') to preserve all 1,000 rows for downstream analysis.
+
+​Added a non-mutating verification check (pd.crosstab with .fillna("MISSING")) to inspect delay reasons against Logistics_Delay and Shipment_Status, alongside a duplicate-row check (df.duplicated().sum()).
+
+## Key Assumptions & Limitations
+​- Logistics_Delay_Reason missingness: Missing values are assumed to reflect unrecorded delay reasons (or selections outside the listed options) and are labeled 'Not Recorded'. Cross-tabulation against Logistics_Delay and Shipment_Status should be reviewed during EDA to confirm whether missingness correlates with non-delayed shipments.
+
+​Schema consistency: Asset_ID (10 unique truck IDs) remains object in the current notebook and can be cast to category alongside the other categorical columns during future iterations.
+
+​Coordinate bounds: Latitude (-89.7915 to 89.8701) and Longitude (-179.8202 to 179.9237) span full global bounds; route realism should be validated before geospatial analysis or modeling.
+
+## ​Data Type Optimization & Validation
+- ​Parsed Timestamp and verified zero unparseable values before assigning datetime64[ns].
+- ​Stripped whitespace and converted Shipment_Status, Logistics_Delay_Reason, and Traffic_Status from object to category, lowering DataFrame memory usage from 125.1+ KB to 105.1+ KB.
+- ​Numeric & Categorical Sanity Checks
+​Generated summary statistics (min, 50%, max, mean) across numeric and datetime fields.
+- ​Verified unique sorted categories for Logistics_Delay_Reason, Shipment_Status, and Traffic_Status.
+​
 
 ## How to Run
-1. Clone this Repository
-2. Ensure 'pandas' is installed ('pip install pandas').
-3. Open and run 'data_preparation.ipynb' in Jupyter Notebook, Google colab or VS Code
+1. ​Clone this repository or download the files into a single working directory.
+2. ​Ensure Python with numpy and pandas is installed (or open data_preparation.ipynb in Google Colab / Jupyter).
+3. ​Place smart_logistics_dataset.csv in the same directory as data_preparation.ipynb.
+4. ​Run all cells sequentially from top to bottom.
+
+###This file is accompanied by a LinkedIn Demo Post
