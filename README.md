@@ -8,27 +8,26 @@
 ​- Memory Footprint: Reduced from 125.1+ KB to 105.1+ KB after type optimization.
 
 ## Repository Structure
-'data_preparation.ipynb' containing data inspection, type conversions and validation checks.
+- 'data_preparation.ipynb' containing data inspection, type conversions and validation checks.
 
 ## Data preparation & Cleaning Steps
-- ​Data Import & Initial Audit
-​Loaded smart_logistics_dataset.csv with pandas and inspected shape, column names, df.info(), and df.isnull().sum().
+- ​Data Import & Initial Audit loaded smart_logistics_dataset.csv with pandas and inspected shape, column names, dataframe information and missing values sum.
 
-​Confirmed 15 of 16 columns had zero missing values; Logistics_Delay_Reason had 263 missing values (737 non-null).
+- ​Confirmed 15 of 16 columns had zero missing values; Logistics_Delay_Reason had 263 missing values (737 non-null).
 
 - ​Missing Value Handling
 ​Inspected unique values in Logistics_Delay_Reason (nan, 'Weather', 'Traffic', 'Mechanical Failure').
 
-​Replaced missing values with 'Not Recorded' using .fillna('Not Recorded') to preserve all 1,000 rows for downstream analysis.
+​- Replaced missing values with 'Not Recorded' using .fillna('Not Recorded') to preserve all 1,000 rows for downstream analysis.
 
-​Added a non-mutating verification check (pd.crosstab with .fillna("MISSING")) to inspect delay reasons against Logistics_Delay and Shipment_Status, alongside a duplicate-row check (df.duplicated().sum()).
+​- Added a non-mutating verification check to inspect delay reasons against Logistics_Delay and Shipment_Status, alongside a duplicate-row check (df.duplicated().sum()).
 
 ## Key Assumptions & Limitations
 ​- Logistics_Delay_Reason missingness: Missing values are assumed to reflect unrecorded delay reasons (or selections outside the listed options) and are labeled 'Not Recorded'. Cross-tabulation against Logistics_Delay and Shipment_Status should be reviewed during EDA to confirm whether missingness correlates with non-delayed shipments.
 
-​Schema consistency: Asset_ID (10 unique truck IDs) remains object in the current notebook and can be cast to category alongside the other categorical columns during future iterations.
+​- Schema consistency: Asset_ID (10 unique truck IDs) remains object in the current notebook and can be cast to category alongside the other categorical columns during future iterations.
 
-​Coordinate bounds: Latitude (-89.7915 to 89.8701) and Longitude (-179.8202 to 179.9237) span full global bounds; route realism should be validated before geospatial analysis or modeling.
+​- Coordinate bounds: Latitude (-89.7915 to 89.8701) and Longitude (-179.8202 to 179.9237) span full global bounds; route realism should be validated before geospatial analysis or modeling.
 
 ## ​Data Type Optimization & Validation
 - ​Parsed Timestamp and verified zero unparseable values before assigning datetime64[ns].
