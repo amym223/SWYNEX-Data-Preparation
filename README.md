@@ -1,26 +1,86 @@
-# SWYNEX Data Preparation & Exploratory Data Analysis
+# SWYNEX Data Preparation, Exploratory Data Analysis & Predictive Modelling
 
-Covers **Task 1 (Data Preparation)** and **Task 2 (Exploratory Data Analysis)** for the **SWYNEX Technologies** internship using `smart_logistics_dataset.csv` (1,000 rows × 16 columns, 0 duplicates, '2024-01-01' to '2024-12-30').
+This repository contains the work completed for the **SWYNEX Technologies Data Science Internship**, covering data preparation, exploratory data analysis (EDA), and predictive modelling using the 'smart_logistics_dataset.csv' dataset.
+
+The dataset contains **1,000 records and 16 original columns**, covering logistics activity from January to December 2024. The project investigates patterns associated with logistics delays and explores the use of machine learning to predict delay occurrences.
 
 ## Repository Structure
-- data_preparation.ipynb — Task 1 audit, datetime64[ns] parsing, whitespace cleanup, and category optimization (memory cut from `125.1+ KB` to `105.1+ KB`).
-- `Task_2_EDA.ipynb` — Task 2 distributions, correlations, temporal/asset breakdowns, and coordinate checks.
 
-## Data Preparation & Missingness Decision
-- **Audit & types:** 15 of 16 columns had 0 nulls; Asset_ID (10 trucks) stayed 'object' while Shipment_Status, Logistics_Delay_Reason, and Traffic_Status were cast to category.
-- **Logistics_Delay_Reason (263 nulls / 26.3%):** Kept as 'Not Recorded' rather than dropping rows to preserve sample size and sensor/timestamp context during EDA, while flagging limits on root-cause attribution.
+- 'data_preparation.ipynb' — Task 1: Data auditing, data type conversion, whitespace cleanup, missing-value handling, and memory optimisation.
+- 'Task_2_EDA.ipynb' — Task 2: Univariate, bivariate and multivariate analysis, correlation analysis, temporal and asset-based patterns, and geographical coordinate assessment.
+- 'Task_3_Model_Development.ipynb' — Task 3: Feature screening, model development, cross-validation, hyperparameter tuning, and final model evaluation.
 
-## Coordinate & Spatiotemporal Check
-- **Global bounds:** 'Latitude' (-89.7915 to 89.8701) and 'Longitude' (-179.8202 to 179.9237) span full global ranges.
-- **Findings:** Scatter plots across beginning, middle, and end of month show uniform global spread with no corridors, and lat/lon × time heatmaps show isolated spikes (up to ~68–70%) without neighboring-band consistency pointing to synthetic/noisy geography rather than routing bottlenecks.
+## 1. Data Preparation
 
-## Key EDA Findings
-- **Target balance:** 566 delayed (56.6%) vs. 434 not delayed (43.4%).
-- **Traffic association:** Heavy traffic had a 100% delay rate vs. 35.06% (Clear) and 35.94% (Detour)—a strong signal/leakage check, not proof of causation.
-- **Numeric correlations:** Near zero against 'Logistics_Delay' ('Waiting_Time' strongest at ~-0.063), with small mean/median gaps.
-- **Assets & time:** 'Truck_10' peaked at 64.76% ('Truck_5' lowest at 49.46%), June at 66.23% (September 48.19%), Tuesdays at 65%, and 17:00 at 69.44%, with no clear workload link or multi-year seasonality.
+- **Data audit:** Examined the dataset's structure, data types, missing values, duplicate records, and consistency.
+- **Data types:** Converted selected categorical variables, including 'Shipment_Status', 'Logistics_Delay_Reason', and 'Traffic_Status', to category data types.
+- **Missing values:** The 'Logistics_Delay_Reason' column contained 263 missing values (26.3%). These were represented as 'Not Recorded' to preserve the records while acknowledging the limitations of the available delay-cause information.
+- **Memory optimisation:** Reduced memory usage from approximately 125.1 KB to 105.1 KB through data type optimisation.
+
+## 2. Exploratory Data Analysis
+
+### Key Findings
+
+- **Target distribution:** 566 shipments (56.6%) experienced delays, compared with 434 (43.4%) that did not.
+- **Traffic association:** Heavy traffic recorded a 100% delay rate, compared with 35.06% for Clear traffic and 35.94% for Detour conditions. This was identified as a strong association requiring careful consideration during modelling, rather than evidence of causation.
+- **Numerical relationships:** Numerical variables generally showed weak linear correlations with 'Logistics_Delay'. 'Waiting_Time' had the strongest observed correlation, at approximately -0.063.
+- **Asset patterns:** Truck_10 recorded the highest delay rate (64.76%), while Truck_5 recorded the lowest (49.46%).
+- **Temporal patterns:** June recorded the highest monthly delay rate (66.23%), while September recorded the lowest (48.19%). Tuesday and the 17:00 hour also showed relatively high delay rates.
+- **Geographical assessment:** Latitude and longitude covered almost the full global coordinate ranges. Their distributions did not reveal clear geographical corridors or consistent spatial patterns, suggesting that the coordinates may not represent meaningful operational routes.
+
+Overall, EDA identified some categorical and temporal associations, but most numerical relationships with the target were weak.
+
+## 3. Predictive Modelling
+
+### Modelling Approach
+
+The modelling stage focused on predicting 'Logistics_Delay' as a binary classification problem.
+
+- Created stratified training and test sets, using an 80:20 split.
+- Excluded 'Shipment_Status' from the predictive features due to its potential to introduce target leakage.
+- Conducted preliminary feature screening using Mutual Information and statistical tests.
+- Compared Logistic Regression, Random Forest, and HistGradientBoosting using stratified cross-validation.
+- Applied hyperparameter tuning to identify a suitable HistGradientBoosting configuration.
+
+### Model Comparison
+
+The cross-validation results showed broadly comparable performance:
+
+ Model | ROC-AUC | F1-score 
+
+- Logistic Regression | 0.8025 | 0.7285 
+- HistGradientBoosting | 0.8020 | 0.7348 
+- Random Forest | 0.7919 | 0.7325 
+
+HistGradientBoosting was selected for further evaluation because it achieved the highest cross-validation F1-score and can capture non-linear relationships and feature interactions.
+
+### Final Model Evaluation
+
+The selected HistGradientBoosting model achieved the following results on the held-out test set:
+
+ Metric | Result :
+
+- ROC-AUC | 0.8338 
+- Accuracy | 78.00% 
+- Precision | 86.32% 
+- Recall | 72.57% 
+- F1-score | 78.85% 
+
+The results indicate good ranking performance and relatively high precision, although some actual delays were not identified by the model. The confusion matrix recorded 31 false negatives and 13 false positives.
+
+## Tools & Libraries
+
+- Python
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn
+- Google Colab / Jupyter Notebook
 
 ## How to Run
-1. Clone or download the repo with 'smart_logistics_dataset.csv' in the same folder.
-2. Open 'data_preparation.ipynb' and 'Task_2_EDA.ipynb' in Google Colab or Jupyter ('pandas', 'numpy', 'matplotlib', 'seaborn').
-3. Run all cells sequentially from top to bottom.
+
+1. Clone or download this repository.
+2. Ensure 'smart_logistics_dataset.csv' is available in the project directory.
+3. Open the notebooks in Google Colab or Jupyter Notebook.
+4. Install the required Python libraries if they are not already available.
+5. Run the notebooks sequentially, following the project stages from data preparation through to model development.
+
