@@ -68,6 +68,13 @@ The selected HistGradientBoosting model achieved the following results on the he
 
 The results indicate good ranking performance and relatively high precision, although some actual delays were not identified by the model. The confusion matrix recorded 31 false negatives and 13 false positives.
 
+## Future Work
+
+* **Address false negatives:** Explore probability threshold tuning or class-weighting strategies to improve recall and reduce the 31 false negatives observed on the held-out test set, while monitoring the trade-off with precision.
+* **Investigate traffic feature dependency:** Evaluate model performance both with and without 'Traffic_Status' (and inspect feature importances/SHAP values) to ensure the model is not overly reliant on the 100% delay rate observed under heavy traffic conditions.
+* **Improve data collection & spatial quality:** Capture more granular, route-level GPS coordinates and reduce missingness in 'Logistics_Delay_Reason' (currently 26.3% 'Not Recorded') to enable meaningful geospatial and root-cause modelling.
+* **Expand temporal & asset context:** Incorporate external factors (such as weather, road events, or vehicle maintenance logs) and test time-based validation splits to better capture peak-delay periods (e.g., June, Tuesdays, and the 17:00 hour) and asset-level differences (e.g., 'Truck_10' vs. 'Truck_5').
+
 ## Tools & Libraries
 
 - Python
@@ -83,4 +90,3 @@ The results indicate good ranking performance and relatively high precision, alt
 3. Open the notebooks in Google Colab or Jupyter Notebook.
 4. Install the required Python libraries if they are not already available.
 5. Run the notebooks sequentially, following the project stages from data preparation through to model development.
-
