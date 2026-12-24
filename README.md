@@ -8,7 +8,7 @@ The dataset contains **1,000 records and 16 original columns**, covering logisti
 
 - 'data_preparation.ipynb' — Task 1: Data auditing, data type conversion, whitespace cleanup, missing-value handling, and memory optimisation.
 - 'Task_2_EDA.ipynb' — Task 2: Univariate, bivariate and multivariate analysis, correlation analysis, temporal and asset-based patterns, and geographical coordinate assessment.
-- 'Modeling_andEvaluation.ipynb' — Task 3: Feature screening, model development, cross-validation, hyperparameter tuning, and final model evaluation.
+- 'Modeling_and_Evaluation.ipynb' — Task 3: Feature screening, model development, cross-validation, hyperparameter tuning, and final model evaluation.
 
 ## 1. Data Preparation
 
