@@ -1,6 +1,14 @@
 # SWYNEX Data Preparation, Exploratory Data Analysis & Predictive Modelling
 
-This repository contains the work completed for the **SWYNEX Technologies Data Science Internship**, covering data preparation, exploratory data analysis (EDA), and predictive modelling using the 'smart_logistics_dataset.csv' dataset.
+This repository contains the work completed for the **SWYNEX Technologies Data Science Internship**, covering data preparation, exploratory data analysis (EDA), and predictive modelling of a logistics dataset.
+
+## Problem Statement
+
+Logistics delays disrupt delivery schedules, increase operational costs and reduce reliability. Using historical shipment data ('smart_logistics_dataset.csv', 1,000 records from January to December 2024), this project aims to:
+
+1. **Audit and prepare** the raw operational data to ensure consistency, handle missing values ('Logistics_Delay_Reason'), and optimize memory usage for analysis.
+2. **Identify patterns and associations** linked to shipment delays across traffic conditions, temporal factors, fleet assets, and geographical coordinates through Exploratory Data Analysis (EDA).
+3. **Predict binary delay occurrences ('Logistics_Delay')** using machine learning while preventing target leakage (excluding 'Shipment_Status') to support proactive monitoring and decision making.
 
 The dataset contains **1,000 records and 16 original columns**, covering logistics activity from January to December 2024. The project investigates patterns associated with logistics delays and explores the use of machine learning to predict delay occurrences.
 
